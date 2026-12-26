@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>素材特性・お手入れガイド | 半ざむ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP & Noto Serif JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        linen: '#FAF8F5',
+                        charcoal: '#2C2C2C',
+                        greige: '#8C7A6B',
+                        'greige-light': '#EFEBE6',
+                        'greige-dark': '#6B5B4E',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* スムーズなトランジションと細部の調整 */
+        body {
+            background-color: #FAF8F5;
+            color: #2C2C2C;
+            -webkit-font-smoothing: antialiased;
+        }
+        .fade-in {
+            animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 横スクロールバー非表示（デモ用バー） */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-linen text-charcoal min-h-screen flex flex-col">
+
+    <!-- メインコンテンツコンテナ（スマホ表示に最適化した最大幅） -->
+    <main class="flex-1 w-full max-w-lg mx-auto bg-linen shadow-sm sm:my-6 sm:rounded-3xl sm:border sm:border-greige-light overflow-hidden">
+        
+        <!-- ブランドヘッダー -->
+        <header class="px-6 pt-8 pb-6 text-center border-b border-greige-light/80 bg-white/60">
+            <p class="text-[10px] tracking-[0.25em] text-greige uppercase mb-4">Care & Material Guide</p>
+            <div class="space-y-1.5">
+                <p class="text-2xl text-charcoal/85 tracking-wide leading-none" style="font-family: 'Caveat', cursive;">
+                    Wake up every day feeling good
+                </p>
+                <p class="font-serif text-[13px] tracking-[0.14em] text-charcoal/90 pt-0.5">
+                    「毎日 気持ち良く目覚める」
+                </p>
+                <div class="flex items-end justify-center gap-1 pt-2 pb-1 text-charcoal">
+                    <span class="relative inline-flex items-end">
+                        <span class="text-2xl tracking-wide leading-none text-charcoal/90" style="font-family: 'Caveat', cursive;">
+                            Wake <span class="relative inline-block">up<!-- 朝日のミニマルSVGアイコン --><svg class="absolute -top-3.5 -right-2.5 w-6 h-4 text-greige" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18a9 9 0 0 1 18 0"/><line x1="18" y1="3" x2="18" y2="6.5"/><line x1="7.5" y1="7.5" x2="10" y2="10"/><line x1="28.5" y1="7.5" x2="26" y2="10"/><line x1="3" y1="15" x2="6.5" y2="15"/><line x1="29.5" y1="15" x2="33" y2="15"/></svg></span>
+                        </span>
+                    </span>
+                    <span class="font-serif text-base tracking-[0.12em] text-charcoal/90 ml-2 pb-0.5">シリーズ</span>
+                </div>
+            </div>
+            <p class="text-[11px] text-greige leading-relaxed mt-3 tracking-wide">
+                より快適な睡眠のために素材にこだわった寝具を提供いたします。
+            </p>
+        </header>
+
+        <!-- 動的コンテンツエリア -->
+        <div id="content-area" class="p-6 space-y-8">
+            <!-- JSで素材ごとのコンテンツを描画 -->
+        </div>
+
+        <!-- フッター -->
+        <footer class="px-6 py-8 mt-4 bg-white/50 border-t border-greige-light text-center">
+            <p class="text-[11px] text-greige leading-relaxed mb-4">
+                ご不明な点やメンテナンスのご相談は、<br>お買い上げの店舗までお気軽にお問い合わせください。
+            </p>
+            <div class="text-[10px] text-greige/80 pt-3 border-t border-greige-light/60">
+                <p>※本ページは製品の特性および一般的なお手入れ方法のご案内です。</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // 素材データ定義（7種類）
+        const MATERIALS = {
+            '80satin': {
+                id: '80satin',
+                shortName: '80サテン超長綿',
+                name: '80サテン超長綿',
+                subtitle: 'Silk-like Luster & Smoothness',
+                composition: '綿 100%（80番手・超長綿）',
+                tagline: '超長綿ならではのシルクのような滑らかさと、毎日の眠りに寄り添う上品な光沢・しなやかさ。',
+                accentBg: 'from-[#F5F1EB] to-[#EAE2D6]',
+                icon: 'sparkles',
+                metrics: [
+                    { label: '肌ざわりの滑らかさ', value: 5 },
+                    { label: '上品な光沢・ドレープ性', value: 5 },
+                    { label: '日常使いの耐久性', value: 4 }
+                ],
+                features: [
+                    {
+                        icon: 'feather',
+                        title: '超長綿が叶えるシルクのような滑らかさ',
+                        desc: '繊維長が極めて長い超長綿を80番手の細糸に紡ぎ、高密度な朱子織（サテン）で織り上げました。お肌への摩擦が少なく、とろけるように優しい触れ心地です。'
+                    },
+                    {
+                        icon: 'sun',
+                        title: '洗練された上品な光沢としなやかなドレープ',
+                        desc: '毛羽立ちを抑えた美しい艶が寝室を上品に演出。お体のラインに寄り添うしなやかなドレープ性で、軽やかで包み込まれるような寝心地を実現します。'
+                    },
+                    {
+                        icon: 'shield-check',
+                        title: '毎日の睡眠に寄り添うしなやかな耐久性',
+                        desc: '繊細な見た目ながら強靭な超長綿を丁寧に織り上げているため、適切なお手入れにより美しい風合いを保ちながら日常使いでも長くご愛用いただけます。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: '洗濯機（弱水流・ネット使用）',
+                    washDesc: '40℃以下の水で、カバーを裏返して洗濯ネットに入れ「弱水流・おしゃれ着コース」で洗ってください。',
+                    detergent: '中性洗剤をおすすめします。蛍光増白剤・漂白剤入りの洗剤は風合いや色合いを損ねるためお避けください。',
+                    drying: '脱水は短時間（1〜2分）にし、形を整えて風通しの良い日陰で干してください。直射日光は色あせや硬化の原因になります。',
+                    iron: 'タンブラー乾燥（乾燥機）は縮みの原因となるため禁止です。シワが気になる場合は当て布をして中温でアイロンをかけてください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    '爪やアクセサリー、ファスナー等の引っ掛けによる糸飛びにご注意ください。',
+                    '他の衣類との摩擦を減らすため、単独または同系色のものだけでお洗いください。',
+                    '柔軟剤の使いすぎは綿本来の吸湿性を低下させるため、控えめのご使用がおすすめです。'
+                ]
+            },
+            'gauze1': {
+                id: 'gauze1',
+                shortName: '1重ガーゼ',
+                name: '1重ガーゼ',
+                subtitle: 'Single-layer Airy & Soft Cotton',
+                composition: '綿 100%（1重ガーゼ）',
+                tagline: '一枚仕立ての軽やかな通気性と抜群の速乾性。洗うほどに柔らかく肌へ馴染む心地よさ。',
+                accentBg: 'from-[#F7F4EF] to-[#EDE6DC]',
+                icon: 'wind',
+                metrics: [
+                    { label: '軽さ・通気性', value: 5 },
+                    { label: '速乾性・扱いやすさ', value: 5 },
+                    { label: '洗うほど増す柔らかさ', value: 5 }
+                ],
+                features: [
+                    {
+                        icon: 'feather',
+                        title: '一枚仕立てならではの圧倒的な軽さと通気性',
+                        desc: '空気をすっと通す1重（シングル）ガーゼ織り。お布団に余計な重みをかけず、寝床内のこもった湿気を素早く逃がしてサラリと快適な眠りを保ちます。'
+                    },
+                    {
+                        icon: 'clock',
+                        title: '驚くほど早く乾く優れた速乾性',
+                        desc: '薄手で風通しが良いため、お洗濯後の乾きが非常にスピーディー。曇りの日や湿度の高い季節でもこまめに丸洗いでき、いつも清潔にお使いいただけます。'
+                    },
+                    {
+                        icon: 'heart',
+                        title: '洗うたびにふっくら柔らかく育つ風合い',
+                        desc: 'お洗濯を重ねるごとに綿の繊維がほぐれて空気を含み、使い始めよりもどんどん優しく、お肌に寄り添う柔らかな風合いへと変化していきます。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: '洗濯機（弱水流・ネット使用）',
+                    washDesc: '繊細な1重織りのため、カバーを裏返して必ず洗濯ネットに入れ「弱水流・おしゃれ着コース」で優しくお洗いください。',
+                    detergent: '中性洗剤またはお肌にも優しい無添加洗剤をおすすめします。蛍光増白剤・漂白剤の使用はお避けください。',
+                    drying: '脱水は短時間（30秒〜1分程度）にし、形を整えて風通しの良い日陰で干してください。乾きが非常に早い素材です。',
+                    iron: 'ガーゼ本来のふんわりとした風合いと軽さを保つため、タンブラー乾燥（乾燥機）や強いアイロンはお避けください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    '1重の繊細な織りのため、爪やファスナー等の引っ掛けによる傷・糸飛びにご注意ください。',
+                    '干す前に両手でパンパンと軽く叩いてシワを伸ばすと、洗い上がりが自然な風合いに整います。'
+                ]
+            },
+            '40satin': {
+                id: '40satin',
+                shortName: '40サテン',
+                name: '40サテン',
+                subtitle: 'Everyday Comfort & Durability',
+                composition: '綿 100%（40番手・サテン織）',
+                tagline: '毎日気兼ねなく使える、程よい厚みと柔らかな肌ざわりの定番カバー。',
+                accentBg: 'from-[#F3EFE9] to-[#E6DDD1]',
+                icon: 'shield-check',
+                metrics: [
+                    { label: '肌ざわりの滑らかさ', value: 4 },
+                    { label: '通気性・吸湿性', value: 4 },
+                    { label: '耐久性・扱いやすさ', value: 5 }
+                ],
+                features: [
+                    {
+                        icon: 'layers',
+                        title: 'しっかりとした厚みと安心感',
+                        desc: '40番手の糸を使用しているため生地にコシがあり、お布団の柄が透けにくく、繰り返しの洗濯にも強いのが魅力です。'
+                    },
+                    {
+                        icon: 'smile',
+                        title: '洗うほどに馴染む柔らかな風合い',
+                        desc: 'サテン織ならではのすべすべとした肌あたり。使うほど、洗うほどに綿がほぐれて優しい感触に育ちます。'
+                    },
+                    {
+                        icon: 'refresh-cw',
+                        title: 'お手入れのしやすさ',
+                        desc: '日常使いに最適でシワにもなりにくく、ご家庭で気軽に丸洗いしていつも清潔に保てます。'
+                    },
+                    {
+                        icon: 'shield-check',
+                        title: 'SEK加工（抗菌防臭）でいつも清潔',
+                        desc: '繊維上の菌の増殖を抑制し、嫌なニオイの発生を防ぐSEK加工を施しているため、毎日安心してお使いいただけます。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: '洗濯機（標準・ネット使用）',
+                    washDesc: 'ファスナーを閉じ、裏返して洗濯ネットに入れて洗ってください。通常の洗濯コースで問題ありません。',
+                    detergent: 'ご家庭用の一般的な液体洗剤をお使いいただけます。塩素系漂白剤・蛍光増白剤入りの洗剤は色あせの原因となります。',
+                    drying: '脱水後、パンパンと軽く振ってシワを伸ばし、風通しの良い日陰で陰干ししてください。',
+                    iron: 'タンブラー乾燥は縮みの原因となるためお避けください。アイロンは当て布を使用し中〜高温で軽くかけてください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    '濃い色の製品は、最初の数回のお洗濯で若干色落ちすることがあるため、単独でお洗いください。',
+                    '干す前に縫い目や端を軽く引っ張って整えると、シワがぐっと減りきれいに仕上がります。'
+                ]
+            },
+            'asachijimi': {
+                id: 'asachijimi',
+                shortName: '麻ちぢみ',
+                name: '麻ちぢみ',
+                subtitle: 'Crisp & Cool Summer Linen',
+                composition: '麻（ラミー/リネン）100%',
+                tagline: '独特のシボが肌にまとわりつかない、日本の夏に最適なシャリ感と涼感。',
+                accentBg: 'from-[#EFF2EF] to-[#DFE6DE]',
+                icon: 'wind',
+                metrics: [
+                    { label: '涼感・サラッと感', value: 5 },
+                    { label: '通気性・速乾性', value: 5 },
+                    { label: '肌へのまとわりつきにくさ', value: 5 }
+                ],
+                features: [
+                    {
+                        icon: 'waves',
+                        title: '肌離れが良い独特の「シボ」加工',
+                        desc: '生地表面の凹凸（ちぢみ）により肌との接触面積を減らし、汗をかいてもベタつかず、風の通り道を作ります。'
+                    },
+                    {
+                        icon: 'thermometer-snowflake',
+                        title: '天然素材No.1の放熱・吸湿性',
+                        desc: '麻は綿の約4倍の吸湿・発散性を持つと言われ、こもりやすい寝床内の熱や湿気を素早く外へ逃がします。'
+                    },
+                    {
+                        icon: 'clock',
+                        title: '洗ってもすぐ乾く抜群の速乾性',
+                        desc: '湿度の高い梅雨時期や真夏でも、お洗濯して干しておけば驚くほど早く乾き、毎日爽やかに眠れます。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: '洗濯機（弱水流・ネット使用）',
+                    washDesc: '水（30℃以下）を使い、ネットに入れて「弱水流・ドライコース」などで優しくお洗いください。',
+                    detergent: '中性洗剤がおすすめです。蛍光増白剤や漂白剤は麻の自然な風合いを損ねるため使用しないでください。',
+                    drying: '脱水は極短時間（30秒〜1分）で止め、シボを潰さないよう手で軽く形を整えて風通しの良い日陰で干してください。',
+                    iron: 'ちぢみ（シボ）加工の風合いがなくなってしまうため、アイロンおよび乾燥機のご使用はお避けください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    '麻は繊維長が短いため、洗濯する度に毛羽落ちします。数回の洗濯で毛羽は落ち着いてきます。',
+                    '麻は水に濡れると強度が増す丈夫な繊維ですが、摩擦には弱いため「洗濯ネット」は必須です。',
+                    '保管時は湿気の少ない場所を選び、防虫剤と一緒にしまうと安心です。',
+                    '天然の麻特有の節（ネップ）が見られることがありますが、素材の風合いとしてお楽しみください。'
+                ]
+            },
+            'silk19': {
+                id: 'silk19',
+                shortName: '19匁シルク',
+                name: '19匁シルク',
+                subtitle: 'Luxury Moisture & Beauty Care',
+                composition: 'シルク（絹）100%・19匁',
+                tagline: '人の肌に最も近い天然タンパク質繊維。眠るだけで髪やお肌を優しく労わる贅沢な一枚。',
+                accentBg: 'from-[#F9F4F6] to-[#EDE1E5]',
+                icon: 'gem',
+                metrics: [
+                    { label: '美肌・美髪への優しさ', value: 5 },
+                    { label: '吸湿・放湿性', value: 5 },
+                    { label: 'デリケートさ・丁寧ケア', value: 5 }
+                ],
+                features: [
+                    {
+                        icon: 'sparkles',
+                        title: '18種類のアミノ酸が織りなす天然の保湿力',
+                        desc: 'シルクは人の肌と同じタンパク質でできているため、摩擦によるダメージを最小限に抑え、寝ている間のお肌や髪の潤いを守ります。'
+                    },
+                    {
+                        icon: 'wind',
+                        title: '夏は涼しく、冬は暖かい天然のエアコン',
+                        desc: '繊維の間に空気の層をたっぷり含むため、保温性と通気性・吸湿性に優れ、一年中ムレにくく快適な寝心地です。'
+                    },
+                    {
+                        icon: 'feather',
+                        title: 'しっとりと吸い付くような極上の艶',
+                        desc: '寝具に適した厚みと耐久性のバランスが良い「19匁（もんめ）」を採用。上品な光沢としなやかな肌ざわりが魅力です。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: 'ご家庭での洗濯に対応（デリケートコース・ネット使用）',
+                    washDesc: 'ご家庭での洗濯に対応しています。裏返して洗濯ネットに入れ、30℃以下の水で「デリケートコース」で洗ってください。脱水は1分程度でお願い致します。',
+                    detergent: '中性洗剤をご使用ください。アルカリ性洗剤・漂白剤は繊維を傷めます。',
+                    drying: 'シルク生地は濡れていると耐久性が弱くなります。ひっぱったりせず、軽くしわを伸ばす程度で、直射日光を避けて風通しの良い日陰で干してください。',
+                    iron: 'タンブラー乾燥は厳禁です。アイロンをかける場合は必ず当て布をし、低温（110℃以下）で裏側から軽く当ててください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    'シルク生地は濡れていると耐久性が弱くなります。脱水は1分程度にし、干す際はひっぱったりせず軽くしわを伸ばす程度にしてください。',
+                    '洗濯後しわになり少し固さを感じる場合がございます。空気中の水分を含むと又柔らかな風合いが戻りますのでお願い致します。',
+                    'シルクは紫外線に非常に弱いため、天日干しは黄ばみや生地の劣化の原因になります。必ず陰干ししてください。',
+                    '香水や制汗剤が直接付着すると変色・シミの原因になるためご注意ください。'
+                ]
+            },
+            '40satin_gauze1': {
+                id: '40satin_gauze1',
+                shortName: '40サテン×1重ガーゼ',
+                name: '40サテン×1重ガーゼ リバーシブル掛けふとんカバー',
+                subtitle: 'Reversible Satin (SEK) & Single-layer Gauze',
+                composition: '綿 100%（表面：40サテン / 裏面：1重ガーゼ）',
+                tagline: 'しっかりとした厚み・SEK加工の40サテンと、軽やかな1重ガーゼを気分で使い分けられるリバーシブル仕様。',
+                accentBg: 'from-[#F4F0EA] to-[#E8E0D5]',
+                icon: 'layers',
+                metrics: [
+                    { label: '軽さ・通気性（ガーゼ面）', value: 5 },
+                    { label: '清潔性・SEK加工（40サテン面）', value: 5 },
+                    { label: '使い分けの楽しさ', value: 5 }
+                ],
+                features: [
+                    {
+                        icon: 'shield-check',
+                        title: '表面：40サテン（SEK加工・抗菌防臭）の安心感',
+                        desc: '程よい厚みとコシがある40サテンで、お布団の柄が透けにくく毎日気兼ねなく使えます。繊維上の菌の増殖を抑えるSEK加工でいつも清潔です。'
+                    },
+                    {
+                        icon: 'feather',
+                        title: '裏面：1重ガーゼならではの軽さと通気性',
+                        desc: 'お肌に触れる面を1重ガーゼにすれば、空気をすっと通す軽やかな掛け心地に。洗うほどにふっくらと柔らかくお肌に馴染みます。'
+                    },
+                    {
+                        icon: 'refresh-cw',
+                        title: '気分や気候に合わせて選べるリバーシブル',
+                        desc: 'すべすべとした40サテン面と、ふんわりサラリとした1重ガーゼ面の2つの肌ざわりを、その日の気分やお好みに合わせて1枚で楽しめます。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: '洗濯機（弱水流・ネット使用）',
+                    washDesc: '繊細な1重ガーゼ面を守るため、ファスナーを閉じて洗濯ネットに入れ、40℃以下の水で「弱水流・おしゃれ着コース」でお洗いください。',
+                    detergent: '中性洗剤をおすすめします。蛍光増白剤・漂白剤入りの洗剤は色合いや風合いを損ねるためお避けください。',
+                    drying: '脱水は短時間（30秒〜1分程度）にし、形を整えて風通しの良い日陰で干してください。',
+                    iron: 'ガーゼの風合いを保ち縮みを防ぐため、タンブラー乾燥（乾燥機）はお避けください。サテン面のシワが気になる場合のみ、当て布をして中温で軽くアイロンをかけてください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    '1重ガーゼ面は繊細な織りのため、爪やアクセサリー、ファスナー等の引っ掛けによる傷・糸飛びにご注意ください。',
+                    '干す前に両手でパンパンと軽く叩いてシワを伸ばし、縫い目を整えておくと洗い上がりがきれいになります。',
+                    '濃い色の製品は、最初の数回のお洗濯で若干色落ちすることがあるため単独でお洗いください。'
+                ]
+            },
+            '80satin_gauze1': {
+                id: '80satin_gauze1',
+                shortName: '80サテン×1重ガーゼ',
+                name: '80サテン超長綿×1重ガーゼ リバーシブル掛けふとんカバー',
+                subtitle: 'Reversible 80-Satin & Single-layer Gauze',
+                composition: '綿 100%（表面：80サテン超長綿 / 裏面：1重ガーゼ）',
+                tagline: 'シルクのような艶やかな80サテン超長綿と、軽やかに息づく1重ガーゼを組み合わせた贅沢なリバーシブルカバー。',
+                accentBg: 'from-[#F6F2EC] to-[#EBE3D8]',
+                icon: 'sparkles',
+                metrics: [
+                    { label: '肌ざわりの滑らかさ（サテン面）', value: 5 },
+                    { label: '軽さ・通気性（ガーゼ面）', value: 5 },
+                    { label: '上品な光沢・ドレープ性', value: 5 }
+                ],
+                features: [
+                    {
+                        icon: 'sparkles',
+                        title: '表面：80サテン超長綿の艶やかな滑らかさ',
+                        desc: '繊維長が極めて長い超長綿を80番手の細糸で織り上げた、上品な光沢としなやかなドレープ性。寝室を洗練された雰囲気に演出します。'
+                    },
+                    {
+                        icon: 'wind',
+                        title: '裏面：1重ガーゼの圧倒的な軽さと優しさ',
+                        desc: 'お布団に余計な重みをかけず、寝床内のこもった湿気を素早く逃がします。洗うたびに空気を含み、より柔らかな風合いへ育ちます。'
+                    },
+                    {
+                        icon: 'heart',
+                        title: '極上のなめらかさと軽やかさを1枚で',
+                        desc: 'とろけるような80サテン面と、ふんわり軽やかな1重ガーゼ面。その日の体調やお好みに合わせて心地よい肌ざわりをお選びいただけます。'
+                    }
+                ],
+                care: {
+                    washIcon: 'washing-machine',
+                    washTitle: '洗濯機（弱水流・ネット使用）',
+                    washDesc: 'どちらの面も繊細なため、ファスナーを閉じて洗濯ネットに入れ、40℃以下の水で「弱水流・おしゃれ着コース」で優しくお洗いください。',
+                    detergent: '中性洗剤をおすすめします。蛍光増白剤・漂白剤入りの洗剤は風合いや色合いを損ねるためお避けください。',
+                    drying: '脱水は短時間（30秒〜1分程度）にし、形を整えて風通しの良い日陰で干してください。直射日光は色あせや硬化の原因になります。',
+                    iron: 'タンブラー乾燥（乾燥機）は縮みの原因となるため禁止です。サテン面のシワが気になる場合のみ、当て布をして中温でアイロンをかけてください。'
+                },
+                tips: [
+                    '洗濯を怠りますと皮脂、汗、その他の汚れで繊維を痛めてしまい、擦り破れ、変色をおこしやすくなるのでご注意ください。',
+                    '1重ガーゼ面・80サテン面ともに繊細な織りのため、爪やアクセサリー、ファスナー等の引っ掛けによる糸飛びにご注意ください。',
+                    '柔軟剤の使いすぎは綿本来の吸湿性を低下させるため、控えめのご使用がおすすめです。',
+                    '干す前に軽く叩いてシワを伸ばし、風通しの良い日陰で乾かすと美しい風合いが長持ちします。'
+                ]
+            }
+        };
+
+        // URLパラメータ取得
+        function getQueryItem() {
+            const params = new URLSearchParams(window.location.search);
+            const item = params.get('item');
+            return (item && MATERIALS[item]) ? item : '80satin';
+        }
+
+        // メーター（5段階バー）のHTML生成
+        function renderMetricBars(metrics) {
+            return metrics.map(m => {
+                const dots = Array.from({ length: 5 }, (_, i) => {
+                    const active = i < m.value;
+                    return `<span class="h-1.5 flex-1 rounded-full ${active ? 'bg-greige' : 'bg-greige/20'}"></span>`;
+                }).join('');
+                return `
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] text-charcoal/80">
+                            <span>${m.label}</span>
+                            <span class="font-medium text-greige-dark">${m.value}/5</span>
+                        </div>
+                        <div class="flex gap-1">${dots}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 素材コンテンツ描画
+        function renderContent(itemId) {
+            const data = MATERIALS[itemId];
+            const container = document.getElementById('content-area');
+
+            // ページタイトル更新
+            document.title = `${data.name}｜素材特性・お手入れガイド`;
+
+            container.innerHTML = `
+                <div class="fade-in space-y-8">
+                    <!-- 1. ヒーローヘッダー -->
+                    <section class="rounded-3xl bg-gradient-to-br ${data.accentBg} p-6 border border-greige-light shadow-sm relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-10 pointer-events-none">
+                            <i data-lucide="${data.icon}" class="w-32 h-32 text-greige-dark"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-[11px] font-medium text-greige-dark mb-3 shadow-xs">
+                                <i data-lucide="${data.icon}" class="w-3.5 h-3.5"></i>
+                                ${data.composition}
+                            </div>
+                            <h2 class="font-serif text-2xl font-medium text-charcoal tracking-wide mb-1">${data.name}</h2>
+                            <p class="text-[11px] text-greige tracking-wider uppercase mb-4">${data.subtitle}</p>
+                            <p class="text-sm text-charcoal/90 leading-relaxed mb-5 font-medium">
+                                ${data.tagline}
+                            </p>
+                            
+                            <!-- 体感インジケーターバー -->
+                            <div class="bg-white/75 backdrop-blur-sm rounded-2xl p-4 space-y-2.5 border border-white/60">
+                                ${renderMetricBars(data.metrics)}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 2. 素材の特性（3つのポイント） -->
+                    <section>
+                        <div class="flex items-center gap-2 mb-4 px-1">
+                            <span class="w-1 h-4 bg-greige rounded-full"></span>
+                            <h3 class="font-serif text-base tracking-wide text-charcoal">素材の特性</h3>
+                        </div>
+                        <div class="space-y-3">
+                            ${data.features.map(f => `
+                                <div class="bg-white rounded-2xl p-4 border border-greige-light/80 shadow-xs flex gap-3.5 items-start">
+                                    <div class="w-10 h-10 rounded-xl bg-linen flex items-center justify-center flex-shrink-0 text-greige border border-greige-light">
+                                        <i data-lucide="${f.icon}" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-charcoal mb-1">${f.title}</h4>
+                                        <p class="text-xs text-charcoal/75 leading-relaxed">${f.desc}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- 3. お洗濯・お手入れ方法 -->
+                    <section>
+                        <div class="flex items-center gap-2 mb-4 px-1">
+                            <span class="w-1 h-4 bg-greige rounded-full"></span>
+                            <h3 class="font-serif text-base tracking-wide text-charcoal">お洗濯・お手入れ方法</h3>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-greige-light/80 shadow-xs overflow-hidden divide-y divide-greige-light/70">
+                            <!-- 洗い方 -->
+                            <div class="p-4 flex gap-3.5 items-start">
+                                <div class="w-10 h-10 rounded-full bg-greige-light flex items-center justify-center flex-shrink-0 text-greige-dark">
+                                    <i data-lucide="${data.care.washIcon}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-greige uppercase tracking-wider">Washing</span>
+                                    <h4 class="text-sm font-bold text-charcoal mb-1">${data.care.washTitle}</h4>
+                                    <p class="text-xs text-charcoal/75 leading-relaxed">${data.care.washDesc}</p>
+                                </div>
+                            </div>
+                            <!-- 洗剤 -->
+                            <div class="p-4 flex gap-3.5 items-start">
+                                <div class="w-10 h-10 rounded-full bg-greige-light flex items-center justify-center flex-shrink-0 text-greige-dark">
+                                    <i data-lucide="flask-conical" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-greige uppercase tracking-wider">Detergent</span>
+                                    <h4 class="text-sm font-bold text-charcoal mb-1">洗剤の選び方</h4>
+                                    <p class="text-xs text-charcoal/75 leading-relaxed">${data.care.detergent}</p>
+                                </div>
+                            </div>
+                            <!-- 干し方 -->
+                            <div class="p-4 flex gap-3.5 items-start">
+                                <div class="w-10 h-10 rounded-full bg-greige-light flex items-center justify-center flex-shrink-0 text-greige-dark">
+                                    <i data-lucide="sun-medium" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-greige uppercase tracking-wider">Drying</span>
+                                    <h4 class="text-sm font-bold text-charcoal mb-1">干し方のコツ</h4>
+                                    <p class="text-xs text-charcoal/75 leading-relaxed">${data.care.drying}</p>
+                                </div>
+                            </div>
+                            <!-- 乾燥機・アイロン -->
+                            <div class="p-4 flex gap-3.5 items-start">
+                                <div class="w-10 h-10 rounded-full bg-greige-light flex items-center justify-center flex-shrink-0 text-greige-dark">
+                                    <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-greige uppercase tracking-wider">Caution</span>
+                                    <h4 class="text-sm font-bold text-charcoal mb-1">乾燥機・アイロンについて</h4>
+                                    <p class="text-xs text-charcoal/75 leading-relaxed">${data.care.iron}</p>
+                                </div>
+                            </div>
+                            <!-- ダニアレルギー対策のご案内 -->
+                            <div class="p-4 bg-linen/70 flex gap-3 items-start">
+                                <div class="w-8 h-8 rounded-full bg-white border border-greige-light flex items-center justify-center flex-shrink-0 text-greige-dark mt-0.5">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                </div>
+                                <p class="text-xs text-charcoal/90 leading-relaxed font-medium">
+                                    ダニアレルギーをお持ちの方は少なくとも週一回以上の洗濯をお勧めします
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 4. 長持ちさせるコツ・注意点 -->
+                    <section>
+                        <div class="flex items-center gap-2 mb-4 px-1">
+                            <span class="w-1 h-4 bg-greige rounded-full"></span>
+                            <h3 class="font-serif text-base tracking-wide text-charcoal">長持ちさせるコツ・注意点</h3>
+                        </div>
+                        <div class="bg-[#F4F0EA] rounded-2xl p-5 border border-greige-light">
+                            <ul class="space-y-3">
+                                ${data.tips.map(tip => `
+                                    <li class="flex gap-2.5 items-start text-xs text-charcoal/85 leading-relaxed">
+                                        <i data-lucide="check" class="w-4 h-4 text-greige flex-shrink-0 mt-0.5"></i>
+                                        <span>${tip}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+            `;
+
+            // Lucideアイコンを再描画
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // 初期化
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialItem = getQueryItem();
+            renderContent(initialItem);
+        });
+    </script>
+</body>
+</html>
